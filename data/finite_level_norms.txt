@@ -1,0 +1,6 @@
+q =    3  states =      9  ||P^2||_0 >= 0.8090  (1000 power iterations)
+q =    9  states =     81  ||P^2||_0 >= 0.8875  (1000 power iterations)
+q =   27  states =    729  ||P^2||_0 >= 0.9296  (1000 power iterations)
+q =   81  states =   6561  ||P^2||_0 >= 0.9543  (1000 power iterations)
+q =  243  states =  59049  ||P^2||_0 >= 0.9638  (1000 power iterations)
+q =  729  states = 531441  ||P^2||_0 >= 0.9683  (1000 power iterations)

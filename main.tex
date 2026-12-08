@@ -1,0 +1,526 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Zt}{\mathbb{Z}_3}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\Tdouble}{\mathcal{T}_{\mathrm{double}}}
+\newcommand{\TV}{\operatorname{TV}}
+
+\title[A $\rho$-mixing bilaterally deterministic binary process]{A binary stationary process that is $\rho$-mixing and bilaterally deterministic}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+We construct, for every $0<\epsilon\le1/4$, a strictly stationary sequence of fair random bits that is $\rho$-mixing at an exponential rate not depending on $\epsilon$ and is bilaterally deterministic: modulo null sets, every bit is measurable with respect to the double tail $\sigma$-field. This answers affirmatively a question of Burton, Denker and Smorodinsky, recorded as Question~3 in Bradley's 2005 survey of strong mixing conditions. A hidden state moves on the $3$-adic plane $\mathbb Z_3^2$ by one of two affine isometries, and the observed bit chooses the isometry, with a bias of size at most $\epsilon$ that depends continuously on the state. A two-step spectral gap is proved by carrying out Burger's quantitative form of Furstenberg's argument for the relative property (T) of $(\mathbb Z^2\rtimes SL_2(\mathbb Z),\mathbb Z^2)$ directly for the two affine maps involved. Each half-line of bits determines the adjacent hidden state; the proof uses entropy and strict concavity. Distinct words of the same length act by distinct affine maps, so the two states at the ends of a gap determine the missing bits. The process has full support, and no finite window on one side, even together with the entire other side, determines an erased bit. We also give a six-state example built from a random walk on $SU(2)$, whose spectral gap comes from the theorem of Bourgain and Gamburd.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $X=(X_k)_{k\in\Z}$ be a sequence of random variables on a probability space $(\Omega,\cF,\Pb)$ and write $\cF_J^L=\sigma(X_k:J\le k\le L)$ for $-\infty\le J\le L\le\infty$. For two $\sigma$-fields $\mathcal U,\mathcal V\subset\cF$ the maximal correlation coefficient is
+\[
+ \rho(\mathcal U,\mathcal V)=\sup\big|\operatorname{Corr}(g,h)\big|,\qquad g\in L^2_{\mathbb R}(\mathcal U),\ h\in L^2_{\mathbb R}(\mathcal V),
+\]
+and $\rho(n)=\sup_{j\in\Z}\rho(\cF_{-\infty}^{j},\cF_{j+n}^{\infty})$; the sequence is $\rho$-mixing if $\rho(n)\to0$~\cite[\S2.1]{Bra05}. The double tail $\sigma$-field is $\Tdouble=\bigcap_{n\ge1}\big(\cF_{-\infty}^{-n}\vee\cF_n^\infty\big)$, and $X$ is bilaterally deterministic if $\Tdouble=\cF_{-\infty}^{\infty}$ modulo null sets, that is, if the double tail $\sigma$-field gives the whole history of the sequence~\cite[\S\S2.5--2.6]{Bra05}. In Section~2.6 of his survey, Bradley records the following question, posed by Burton, Denker and Smorodinsky~\cite{BDS96}, as unsolved~\cite[p.~117]{Bra05}:
+
+\begin{quote}
+Question 3: Does there exist a (nondegenerate) strictly stationary, finite-state, $\rho$-mixing, bilaterally deterministic sequence $X:=(X_k,k\in\Z)$?
+\end{quote}
+
+We answer it affirmatively with a binary sequence. Let $\Zt$ be the ring of $3$-adic integers and $K=\Zt^2$, with normalized Haar measure $\mu$. Consider the affine maps
+\[
+ S(x,y)=(-2y,\,2x),\qquad A(x,y)=(x+y,\,y+1),\qquad G_0=S,\qquad G_1=AS ,
+\]
+the $A$-invariant polynomial $F(x,y)=x-y(y-1)/2$ (note $2\in\Zt^\times$), and the continuous function $f=2\,d\circ F-1\colon K\to[-1,1]$, where $d(\sum_{j\ge0}u_j3^j)=\sum_{j\ge0}u_j3^{-j-1}$ for digits $u_j\in\{0,1,2\}$. Fix $0<\epsilon\le1/4$. A hidden state $Y_t\in K$ evolves as a stationary Markov chain: from the state $z$ the bit $B=1$ is emitted with probability $p(z)=\frac12+\epsilon f(Sz)$ and $B=0$ otherwise, and the next state is $G_Bz$. Only the bits $B_t$ are observed. Section~\ref{sec:construction} gives the details.
+
+\begin{theorem}\label{thm:main}
+For every $0<\epsilon\le1/4$ the binary sequence $B=(B_t)_{t\in\Z}$ is strictly stationary and nondegenerate, with $\Pb(B_0=1)=\frac12$, is bilaterally deterministic, and
+\[
+ \rho(n)\le c^{\lfloor (n-1)/2\rfloor}\quad(n\ge1),\qquad c=\frac34+\frac14\Big(1-\frac1{16\cdot3000^2}\Big)^{1/2}<1,
+\]
+with $c$ independent of $\epsilon$. In particular the answer to Question~3 is affirmative.
+\end{theorem}
+
+Bradley does not define ``nondegenerate''; under the weakest reading ($X_0$ is not almost surely constant) it is the statement $\Pb(B_0=1)=\frac12$. By Theorem~\ref{thm:more}, $B$ is nondegenerate in stronger senses as well: every cylinder set has positive probability, the entropy rate is positive, and, since $\rho(3)<1$, the past and future tail $\sigma$-fields are trivial~\cite[\S2.5(b)]{Bra05}, so $B$ is mixing and in particular not periodic.
+
+The process has several further properties. Write $\beta(n)$ for the absolute regularity coefficients~\cite[\S2.1]{Bra05}, $H_2(s)=-s\log s-(1-s)\log(1-s)$ for the binary entropy in nats, and $K_\epsilon$ for the transition operator of the hidden chain (Section~\ref{sec:construction}).
+
+\begin{theorem}\label{thm:more}
+Let $0<\epsilon\le1/4$ and $B$ be as in Theorem~\ref{thm:main}.
+\begin{enumerate}
+\item[(a)] $\Pb(B_0=1\mid B_t,t\le-1)$ and $\Pb(B_{-1}=1\mid B_t,t\ge0)$ are each uniformly distributed on $[\frac12-\epsilon,\frac12+\epsilon]$.
+\item[(b)] $\rho(n)=\|K_\epsilon^{\,n-1}\|_{L^2_0(\mu)}$ for $n\ge1$; in particular $\rho(1)=\rho(2)=1$ and $\rho(3)\le c$. Moreover $\beta(n)=1$ for every $n\ge1$.
+\item[(c)] For all $m,N\ge0$ and all words $w\in\{0,1\}^m$, almost surely
+\[
+ \Pb\big(B_0^{m-1}=w\ \big|\ B_t,\,t\le-1;\ B_m,\dots,B_{m+N-1}\big)\ge(\tfrac12-\epsilon)^{m+N},
+\]
+and the same holds with the roles of past and future interchanged. In particular every cylinder set has positive probability.
+\item[(d)] The entropy rate is $h_\epsilon=\frac1{2\epsilon}\int_{1/2-\epsilon}^{1/2+\epsilon}H_2(s)\,ds=\log2-\frac23\epsilon^2+O(\epsilon^4)$, and $0\le H(B_0,\dots,B_{N-1})-Nh_\epsilon\le\log(1+N\epsilon^2)+2\log3+\frac{16}3$ for $N\ge1$.
+\item[(e)] There is a strictly stationary process $(B_t,C_t)_{t\in\Z}$ whose first component has the law of $B$, whose second component is a sequence of independent fair bits, and with $\Pb(B_0\ne C_0)=\epsilon/2$.
+\end{enumerate}
+\end{theorem}
+
+By (c), no finite window of bits on one side determines an erased bit, even together with the entire other side. The information about the bits in a gap is spread over arbitrarily remote observations on both sides; the double tail recovers it only in the limit.
+
+\subsection*{Prior work} Bradley constructed a nondegenerate strictly stationary real-valued sequence that is $\rho$-mixing and has each $X_k$ measurable with respect to the double tail $\sigma$-field~\cite{Bra86} (abstract); his survey adds that the mixing rate of that construction can be arbitrarily fast, short of $m$-dependence~\cite[\S2.6]{Bra05}. Earlier, Olshen~\cite{Ols71} gave a strictly stationary sequence whose past and future tail $\sigma$-fields are trivial while its double tail $\sigma$-field is not, and Gurevi\v{c}~\cite{Gur73} constructed a nondegenerate strictly stationary finite-state bilaterally deterministic sequence whose past and future tail $\sigma$-fields are trivial~\cite[\S2.6]{Bra05}. Burton, Denker and Smorodinsky constructed a finite-state bilaterally deterministic process that is strongly mixing ($\alpha(n)\to0$)~\cite{BDS96} (abstract), and posed the finite-state $\rho$-mixing question~\cite[\S2.6]{Bra05}. Ornstein and Weiss showed that every ergodic transformation with a finite generator has a refining finite generator that is bilaterally deterministic~\cite{OW75} (abstract); since $\rho$-mixing is a property of the generator and not of the transformation, this does not answer Question~3. Two elementary facts limit what is possible: if $\beta(n)\to0$, or if the interlaced coefficient satisfies $\rho^*(n)<1$ for some $n$, then $\Tdouble$ is trivial~\cite[\S2.5, (e) and (f)]{Bra05}. A nondegenerate bilaterally deterministic sequence therefore has $\beta(n)\not\to0$ and $\rho^*(n)=1$ for all $n$; Theorem~\ref{thm:more}(b) shows $\beta(n)=1$ for our sequence. The two-step contraction in Section~\ref{sec:gap} follows Burger's proof of the relative property (T) for $(\Z^2\rtimes SL_2(\Z),\Z^2)$~\cite[\S1, Proposition~1, its Corollary and Examples]{Bur91}, whose idea Burger attributes to Furstenberg: a measure on the dual torus is pushed to the projective line and compared with its images under unipotent matrices. Burger's Corollary already gives an explicit relative Kazhdan constant; we redo the argument for the two maps $A$ and $C$, which generate a subgroup of finite index, producing the needed translations as words of lengths $60$ and $118$. The six-state example of Section~\ref{sec:su2} uses the spectral gap theorem of Bourgain and Gamburd~\cite[Theorem~1]{BG12}, proved for $SU(2)$ in~\cite{BG08}.
+
+Our contribution is as follows. As far as we know, the earlier bilaterally deterministic examples satisfying a strong mixing condition were Bradley's real-valued $\rho$-mixing sequence~\cite{Bra86} and the finite-state strongly mixing sequence of~\cite{BDS96}; after the latter, Bradley records the finite-state $\rho$-mixing case as unsolved~\cite[\S2.6]{Bra05}. Theorem~\ref{thm:main} gives a finite-state, indeed binary, sequence that is $\rho$-mixing with an explicit exponential rate, uniformly in the parameter $\epsilon$. The construction is elementary: the spectral estimate uses only Fourier analysis on $\Zt^2$, whose characters factor through the finite quotients $(\Z/3^m)^2$, and two integer shears, and recovery uses only entropy and strict concavity. Theorem~\ref{thm:more} shows that the example has full support and is close to independent fair bits in the sense of (a) and (e), so bilateral determinism is compatible with every word remaining possible in every gap given one entire side and any finite window on the other. Section~\ref{sec:su2} gives a second, six-state, example with a different recovery mechanism (ergodic averages of a hemisphere indicator on $SU(2)$).
+
+The proof of Theorem~\ref{thm:main} has three parts. Section~\ref{sec:gap} bounds $\|K_\epsilon^2\|$ on mean-zero functions; since the past of $B$ is contained in the past of the hidden chain, this gives the mixing rate. Section~\ref{sec:recovery} shows that the bits before time $0$ determine $Y_0$, and the bits from time $0$ on also determine $Y_0$. Section~\ref{sec:holes} shows that the two states at the ends of a gap determine the word between them.
+
+\section{The construction}\label{sec:construction}
+
+Throughout, $\Zt$ is the ring of $3$-adic integers, $K=\Zt^2$ with the norm $\|(x,y)\|=\max(|x|_3,|y|_3)$, and $\mu$ is the Haar probability measure on $K$. Let $\cA$ be the group of affine maps $z\mapsto Lz+v$ with $L\in GL_2(\Zt)$ and $v\in K$. Writing such a map as the matrix $\big(\begin{smallmatrix}L&v\\0&1\end{smallmatrix}\big)$ identifies $\cA$ with a closed subgroup of the compact group $GL_3(\Zt)$; with this topology $\cA$ is a compact group acting continuously on $K$. Every element of $\cA$ is an isometry of $K$ and preserves $\mu$, since $L\in GL_2(\Zt)$ is a continuous automorphism of $K$ and translations preserve $\mu$. An element of $\cA$ maps each coset $z+3^mK$ onto a coset, so it induces a permutation of $K/3^mK=(\Z/3^m)^2$. We write $T_a(z)=z+a$ for translations, $U_Hg=g\circ H$ for $H\in\cA$, and compose maps from right to left. For a word $w=w_0w_1\cdots w_{k-1}$ over $\{0,1\}$ and maps $H_0,H_1$ we put $H_w=H_{w_{k-1}}\circ\cdots\circ H_{w_0}$, so the first letter acts first; $H_\varnothing$ is the identity.
+
+The maps $S,A,G_0=S,G_1=AS$ of the introduction lie in $\cA$, since $\det S=4\in\Zt^\times$ and $A$ has linear part $\big(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\big)$. Explicitly
+\[
+ G_0(x,y)=(-2y,\,2x),\qquad G_1(x,y)=(2x-2y,\,2x+1).
+\]
+
+\begin{lemma}\label{lem:basic}
+\begin{enumerate}
+\item[(i)] $F(Az)=F(z)$ for all $z\in K$, and $f(z)$ is uniformly distributed on $[-1,1]$ when $z$ has law $\mu$; the same holds for $f(Sz)$.
+\item[(ii)] If $z\equiv z'\pmod{3^m}$ then $d(F(z))$ and $d(F(z'))$ lie in a common interval $[k3^{-m},(k+1)3^{-m}]$, where $k$ depends only on $z\bmod 3^m$. In particular $|f(z)-f(z')|\le2\|z-z'\|$ and $f$ is continuous. The same holds for $f\circ M$ for any $M\in\cA$.
+\item[(iii)] $G_1z-G_0z=(2x,1)$ for $z=(x,y)$; in particular $G_0z\ne G_1z$.
+\item[(iv)] For every $z'\in K$, $p(G_1^{-1}z')+\big(1-p(G_0^{-1}z')\big)=1$; more precisely $p(G_1^{-1}z')=\frac12+\epsilon f(z')$ and $1-p(G_0^{-1}z')=\frac12-\epsilon f(z')$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) $F(x+y,y+1)=x+y-\frac{(y+1)y}2=x-\frac{y(y-1)}2$. For fixed $y$, the map $x\mapsto F(x,y)$ is a translation of $\Zt$, so by Fubini $F$ carries $\mu$ to Haar measure on $\Zt$, under which the digits $u_j$ are independent and uniform on $\{0,1,2\}$; hence $d(F(z))$ is uniform on $[0,1]$. Since $S$ preserves $\mu$, the claim for $f\circ S$ follows.
+
+(ii) If $y'=y+3^mt$ then $y'(y'-1)-y(y-1)=3^mt(2y-1+3^mt)$, and $2$ is a unit, so $F(z)\equiv F(z')\pmod{3^m}$ when $z\equiv z'\pmod{3^m}$. The first $m$ digits of $F(z)$ and $F(z')$ then agree, and the remaining digits contribute at most $\sum_{j\ge m}2\cdot3^{-j-1}=3^{-m}$ to $d$. If $\|z-z'\|=3^{-m}$ this gives $|f(z)-f(z')|\le2\cdot3^{-m}$. For $M\in\cA$, $Mz\bmod3^m$ depends only on $z\bmod 3^m$, and $\|Mz-Mz'\|=\|z-z'\|$.
+
+(iii) Direct computation.
+
+(iv) $SG_1^{-1}=SS^{-1}A^{-1}=A^{-1}$ and $SG_0^{-1}$ is the identity, so $p(G_1^{-1}z')=\frac12+\epsilon f(A^{-1}z')=\frac12+\epsilon f(z')$ by (i), and $1-p(G_0^{-1}z')=\frac12-\epsilon f(z')$.
+\end{proof}
+
+Define the Markov operator
+\[
+ (K_\epsilon g)(z)=p(z)\,g(G_1z)+\big(1-p(z)\big)\,g(G_0z).
+\]
+For $g\in L^1(\mu)$, Lemma~\ref{lem:basic}(iv) and the invariance of $\mu$ under $G_0,G_1$ give
+\[
+ \int K_\epsilon g\,d\mu=\int g(z')\big[p(G_1^{-1}z')+1-p(G_0^{-1}z')\big]\,d\mu(z')=\int g\,d\mu,
+\]
+so $\mu$ is a stationary distribution. Let $(Y_t)_{t\in\Z}$ be the two-sided stationary Markov chain with transition kernel $K_\epsilon(z,\cdot)=p(z)\delta_{G_1z}+(1-p(z))\delta_{G_0z}$ and one-dimensional law $\mu$ (it exists by the Kolmogorov extension theorem), and set $B_t=1$ if $Y_{t+1}=G_1Y_t$ and $B_t=0$ otherwise. By Lemma~\ref{lem:basic}(iii), almost surely
+\begin{equation}\label{eq:chain}
+ Y_{t+1}=G_{B_t}Y_t,\qquad \Pb(B_t=1\mid Y_s,\,s\le t)=p(Y_t).
+\end{equation}
+The sequence $B$ is a fixed function of the strictly stationary sequence $Y$, so it is strictly stationary, and $\Pb(B_0=1)=\E p(Y_0)=\frac12$ by Lemma~\ref{lem:basic}(i).
+
+\emph{Time reversal.} Let $q(z)=\frac12+\epsilon f(z)$. For bounded measurable $\phi$, the invariance of $\mu$ under $G_b$ and Lemma~\ref{lem:basic}(iv) give
+\[
+ \E\,\phi(Y_t,B_t,Y_{t+1})=\sum_{b\in\{0,1\}}\int \phi(G_b^{-1}z',b,z')\,q_b(z')\,d\mu(z'),\qquad q_1=q,\ q_0=1-q .
+\]
+Together with the Markov property this shows that the reversed sequence $Z_t=Y_{-t}$, $E_t=B_{-t-1}$ satisfies
+\begin{equation}\label{eq:reverse}
+ Z_{t+1}=G_{E_t}^{-1}Z_t,\qquad \Pb(E_t=1\mid Z_s,\,s\le t)=q(Z_t),
+\end{equation}
+since, given $Y_s$ for $s\ge-t$, the pair $(Y_{-t-1},B_{-t-1})$ depends only on $Y_{-t}$. The adjoint of $K_\epsilon$ in $L^2(\mu)$ is $(K_\epsilon^*g)(z)=q(z)g(G_1^{-1}z)+(1-q(z))g(G_0^{-1}z)$.
+
+\section{A two-step contraction}\label{sec:gap}
+
+Let $L^2_0(\mu)$ be the space of complex functions in $L^2(\mu)$ with integral zero, and $\|T\|_0$ the norm of an operator restricted to it. Let $P$ be the operator of fair moves, $Pg=\frac12(U_{G_0}g+U_{G_1}g)$, and let
+\[
+ C=SAS^{-1},\qquad C(x,y)=(x-2,\,y-x).
+\]
+
+\subsection{Group identities}
+The following identities in $\cA$ are checked by direct computation:
+\begin{enumerate}
+\item[(G1)] $G_0G_0=S^2$, $G_1G_0=AS^2$, $G_0G_1=CS^2$, $G_1G_1=ACS^2$.
+\item[(G2)] $ACA(x,y)=(y-1,2-x)$, so $D:=(ACA)^2$ is $D(z)=-z+(1,3)$, a word of length $6$ in $A,C$; $D=D^{-1}$.
+\item[(G3)] $DAD^{-1}A^{-1}=T_v$ with $v=(-3,-2)$ (a word of length $14$ in $A^{\pm1},C^{\pm1}$), and $AT_vA^{-1}=T_w$ with $w=(-5,-2)$ (length $16$).
+\item[(G4)] $2(v-w)=(4,0)$ and $3w-5v=(0,4)$, so $T_{(4,0)}=T_v^2T_w^{-2}$ and $T_{(0,4)}=T_w^3T_v^{-5}$ are words of lengths $2\cdot14+2\cdot16=60$ and $5\cdot14+3\cdot16=118$.
+\end{enumerate}
+For instance $A^{-1}(x,y)=(x-y+1,y-1)$, then $D$ gives $(y-x,4-y)$, then $A$ gives $(4-x,5-y)$, then $D$ gives $(x-3,y-2)$, which is (G3).
+
+\begin{remark}\label{rem:identities}
+The identities (G1)--(G4), the relations $F\circ A=F$, $SG_1^{-1}=A^{-1}$, the value of $e$ below and the inequality $e+20\delta<\frac12$ are verified in exact rational arithmetic by \texttt{code/check\_identities.py}; its output is \texttt{data/check\_identities.txt}.
+\end{remark}
+
+\subsection{\texorpdfstring{Fourier analysis on $K$}{Fourier analysis on K}}
+The characters of $K$ are $\chi_\xi(z)=\exp(2\pi i(\xi_1x+\xi_2y))$ for $\xi=(\xi_1,\xi_2)\in(\Z[\frac13]/\Z)^2$, where $\xi_1x\in\Z[\frac13]/\Z$ is defined by approximating $x$ by integers modulo a power of $3$ that kills $\xi_1$; they form an orthonormal basis of $L^2(\mu)$. For $g\in L^2(\mu)$ let $m_g(\xi)=|\widehat g(\xi)|^2$, a measure on $(\Z[\frac13]/\Z)^2$ of total mass $\|g\|^2$, with $m_g(\{0\})=0$ if $g\in L^2_0(\mu)$. For probability measures on a countable set we use $\TV(m,m')=\sup_E|m(E)-m'(E)|=\frac12\sum_\xi|m(\xi)-m'(\xi)|$.
+
+\begin{lemma}\label{lem:fourier}
+Let $H(z)=Lz+v$ with $L\in SL_2(\Z)$ and $v\in\Z^2$, and let $g\in L^2(\mu)$ with $\|g\|=1$. Then $m_{U_Hg}=(L^{\mathsf T})_*m_g$, where $L^{\mathsf T}$ acts on $(\Z[\frac13]/\Z)^2$, and $\TV(m_g,m_{U_Hg})\le\|U_Hg-g\|$. Moreover $\|U_{T_a}g-g\|^2=\sum_\xi m_g(\xi)|\chi_\xi(a)-1|^2$ for $a\in K$.
+\end{lemma}
+
+\begin{proof}
+$\chi_\xi(Hz)=\chi_\xi(v)\chi_{L^{\mathsf T}\xi}(z)$, so $\widehat{U_Hg}(L^{\mathsf T}\xi)=\chi_\xi(v)\widehat g(\xi)$ and $L^{\mathsf T}$ is a bijection of the dual group. With $a_\xi=\widehat g(\xi)$ and $b_\xi=\widehat{U_Hg}(\xi)$, the Cauchy--Schwarz inequality gives $\sum_\xi\big||a_\xi|^2-|b_\xi|^2\big|\le\sum_\xi|a_\xi-b_\xi|(|a_\xi|+|b_\xi|)\le2\|g-U_Hg\|$. The last formula is Parseval's identity, since $U_{T_a}\chi_\xi=\chi_\xi(a)\chi_\xi$.
+\end{proof}
+
+\subsection{The contraction}
+
+\begin{proposition}\label{prop:burger}
+Let $\delta=1/3000$. For every $g\in L^2_0(\mu)$ with $\|g\|=1$,
+\[
+ \max\big(\|U_Ag-g\|,\,\|U_Cg-g\|\big)>\delta .
+\]
+\end{proposition}
+
+\begin{proof}
+Suppose that $\|U_Ag-g\|\le\delta$ and $\|U_Cg-g\|\le\delta$. Since the $U_H$ are unitary, $\|U_{H^{-1}}g-g\|=\|U_Hg-g\|$ and $\|U_{H_1H_2}g-g\|\le\|U_{H_1}g-g\|+\|U_{H_2}g-g\|$; hence $\|U_Hg-g\|\le k\delta$ for every word $H$ of length $k$ in $A^{\pm1},C^{\pm1}$, and by (G4)
+\[
+ \|U_{T_{(4,0)}}g-g\|\le60\delta,\qquad\|U_{T_{(0,4)}}g-g\|\le118\delta.
+\]
+
+\emph{Concentration near zero.} Let $\nu$ be the image of $m=m_g$ under $\xi\mapsto\eta=4\xi$. Multiplication by $4$ is a bijection of $(\Z[\frac13]/\Z)^2$, so $\nu$ is a probability measure with $\nu(\{0\})=0$. For $t\in\mathbb R/\Z$ let $\|t\|$ be the distance to the nearest integer. Since $\chi_\xi(4e_j)=e^{2\pi i\eta_j}$ and $|e^{2\pi i\eta_j}-1|=2\sin(\pi\|\eta_j\|)\ge2\sin(\pi/40)\ge\frac1{10}$ when $\|\eta_j\|\ge\frac1{40}$, Lemma~\ref{lem:fourier} gives
+\[
+ \nu\big(\Omega^c\big)\le100\big((60\delta)^2+(118\delta)^2\big)=:e,\qquad \Omega=\big\{\eta:\|\eta_1\|<\tfrac1{40},\ \|\eta_2\|<\tfrac1{40}\big\}.
+\]
+At $\delta=1/3000$ one has $e=4381/22500<0.195$.
+
+\emph{Shears.} The transposed linear parts of $C$ and $A$ are $h(\eta)=(\eta_1-\eta_2,\eta_2)$ and $s(\eta)=(\eta_1,\eta_1+\eta_2)$. By Lemma~\ref{lem:fourier}, $\TV(m,h_*m)\le\delta$ and $\TV(m,s_*m)\le\delta$. Multiplication by $4$ commutes with $h$ and $s$, so $\TV(\nu,h_*\nu)\le\delta$ and $\TV(\nu,s_*\nu)\le\delta$, and by the triangle inequality
+\[
+ \TV(\nu,h^k_*\nu)\le k\delta,\qquad \TV(\nu,s^k_*\nu)\le k\delta\qquad(k\ge1).
+\]
+For $\eta\in\Omega$ let $\tilde\eta\in(-\frac1{40},\frac1{40})^2$ be its representative, and put
+\[
+ \Gamma_1=\{\eta\in\Omega\setminus\{0\}:|\tilde\eta_1|\le|\tilde\eta_2|\},\qquad \Gamma_2=\{\eta\in\Omega\setminus\{0\}:|\tilde\eta_2|\le|\tilde\eta_1|\}.
+\]
+Let $\eta\in\Gamma_1$ and $1\le k\le16$. Then $\tilde\eta_2\ne0$, and $(\tilde\eta_1-k\tilde\eta_2,\tilde\eta_2)$ is a representative of $h^k\eta$ whose coordinates have absolute value less than $17/40<\frac12$; it is therefore the unique representative of $h^k\eta$ in $(-\frac12,\frac12)^2$, and the ratio of its coordinates lies in $[-k-1,-k+1]$. For $k\in\{4,8,12,16\}$ these intervals are pairwise disjoint, so the sets $h^k(\Gamma_1)$ are pairwise disjoint and
+\[
+ 1\ge\sum_{k\in\{4,8,12,16\}}\nu\big(h^k(\Gamma_1)\big)\ge\sum_{k\in\{4,8,12,16\}}\big(\nu(\Gamma_1)-k\delta\big)=4\nu(\Gamma_1)-40\delta,
+\]
+where we used $\nu(h^k\Gamma_1)=(h^{-k}_*\nu)(\Gamma_1)$ and $\TV(\nu,h^{-k}_*\nu)=\TV(h^k_*\nu,\nu)\le k\delta$. Thus $\nu(\Gamma_1)\le\frac14+10\delta$. The same argument with $s$, for which the ratio $\tilde\eta_2/\tilde\eta_1$ of the representative of $s^k\eta$ lies in $[k-1,k+1]$, gives $\nu(\Gamma_2)\le\frac14+10\delta$. Since $\Omega\setminus\{0\}=\Gamma_1\cup\Gamma_2$ and $\nu(\{0\})=0$,
+\[
+ 1-e\le\nu(\Omega)\le\tfrac12+20\delta ,
+\]
+that is $e+20\delta\ge\frac12$. But $e+20\delta=4531/22500<\frac12$, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:gap}
+$\|P^2\|_0\le\big(1-\delta^2/16\big)^{1/2}$ and $\|K_\epsilon^2\|_0\le c$ for $0\le\epsilon\le1/4$, with $c$ as in Theorem~\ref{thm:main}.
+\end{corollary}
+
+\begin{proof}
+By (G1), $P^2g(z)=\frac14\sum_{H\in\{I,A,C,AC\}}g(HS^2z)$, that is, $P^2=U_{S^2}\,\frac14\sum_HU_H$, and $U_{S^2}$ is unitary and preserves $L^2_0(\mu)$. For unit vectors $v_1,\dots,v_4$ in a Hilbert space, $\|\frac14\sum_iv_i\|^2=1-\frac1{16}\sum_{i<j}\|v_i-v_j\|^2$. Applied to $U_Hg$, $H\in\{I,A,C,AC\}$, for a unit $g\in L^2_0(\mu)$, and keeping only the pairs $(I,A)$ and $(I,C)$, Proposition~\ref{prop:burger} gives $\|P^2g\|^2\le1-\delta^2/16$.
+
+For the second bound, $K_\epsilon^2g(z)=\sum_{b,b'}\pi_b(z)\pi_{b'}(G_bz)\,g(G_{b'}G_bz)$ with $\pi_1=p$ and $\pi_0=1-p$, and each weight is at least $(\frac12-\epsilon)^2\ge\frac1{16}$, which is the weight of the same word in $\frac14P^2$. Hence $K_\epsilon^2=\frac14P^2+\frac34R$ with $R$ a Markov operator. Since $\mu K_\epsilon^2=\mu=\mu P^2$, also $\mu R=\mu$, so $R$ preserves $L^2_0(\mu)$, and $|Rg|^2\le R|g|^2$ pointwise gives $\|Rg\|^2\le\int R|g|^2\,d\mu=\|g\|^2$. Therefore $\|K_\epsilon^2\|_0\le\frac14(1-\delta^2/16)^{1/2}+\frac34=c$.
+\end{proof}
+
+\begin{corollary}\label{cor:rho}
+For $n\ge1$, $\rho(n)\le\|K_\epsilon^{\,n-1}\|_0\le c^{\lfloor(n-1)/2\rfloor}$ for the sequence $B$.
+\end{corollary}
+
+\begin{proof}
+By stationarity it suffices to take $j=0$ in the definition of $\rho(n)$. The bits $B_t$, $t\le0$, are functions of $Y_s$, $s\le1$, and the bits $B_t$, $t\ge n$, are functions of $Y_s$, $s\ge n$. Let $g$ and $h$ be real, centered and square integrable, measurable with respect to $\sigma(Y_s,s\le1)$ and $\sigma(Y_s,s\ge n)$ respectively. By the Markov property, $\E[g\mid Y_s,s\ge1]=g_1(Y_1)$ and $\E[h\mid Y_s,s\le n]=h_n(Y_n)$ with $\|g_1(Y_1)\|_2\le\|g\|_2$, $\|h_n(Y_n)\|_2\le\|h\|_2$, and both centered. Hence
+\[
+ \E[gh]=\E[g_1(Y_1)h_n(Y_n)]=\big\langle g_1,K_\epsilon^{\,n-1}h_n\big\rangle_{L^2(\mu)}\le\|K_\epsilon^{\,n-1}\|_0\,\|g\|_2\|h\|_2 .
+\]
+Finally $\|K_\epsilon\|_0\le1$ and $\|K_\epsilon^{\,n-1}\|_0\le\|K_\epsilon^2\|_0^{\lfloor(n-1)/2\rfloor}$.
+\end{proof}
+
+\begin{remark}\label{rem:burger}
+Qualitatively, Proposition~\ref{prop:burger} also follows from the relative property (T). The linear parts of $A$ and $C$ generate $SL_2(\Z)$, and by (G4) the group generated by $A$ and $C$ contains the translations by $4\Z^2$; hence it has finite index in $\Z^2\rtimes SL_2(\Z)$. By Burger's theorem~\cite[\S1, Proposition~1, its Corollary and the Remark following it]{Bur91} the pair $(\Z^2\rtimes SL_2(\Z),\Z^2)$ has the relative property (T), and this property passes to subgroups of finite index, by induction of representations (see~\cite{BHV08}). The representation $H\mapsto U_{H^{-1}}$ on $L^2_0(\mu)$ has no nonzero vector invariant under the translations by $4\Z^2$, because $4\Z^2$ is dense in $K$. Hence some positive constant can replace $\delta$. The proof above follows his argument (the measure $\nu$ and the images of a cone under unipotent maps), which is itself quantitative~\cite[\S1, Corollary of Proposition~1]{Bur91}; we redo it for the pair $A,C$ to obtain the value $\delta=1/3000$. The constant $c=1-8.68\ldots\times10^{-10}$ is very weak; it is not optimized.
+\end{remark}
+
+\begin{remark}\label{rem:levels}
+The space of functions of $z\bmod 3^m$ is invariant under $P$ and $P^*$, and these spaces increase to a dense subspace of $L^2(\mu)$. So the norm of $P^2$ on the mean-zero functions on $(\Z/q)^2$, $q=3^m$, is a lower bound for $\|P^2\|_0$, and $\|P^2\|_0$ is the supremum of these norms over $m$. Power iteration on $(P^2)^*P^2$ gives the lower bounds $0.8090$, $0.8875$, $0.9296$, $0.9543$, $0.9638$, $0.9683$ for $q=3,9,27,81,243,729$ (\texttt{code/finite\_level\_norms.py}; output \texttt{data/finite\_level\_norms.txt}). They suggest that $\|P^2\|_0$ is far below the bound of Corollary~\ref{cor:gap}, but they are only lower bounds and are not used in any proof.
+\end{remark}
+
+\section{Recovering the hidden state from one half-line}\label{sec:recovery}
+
+The following lemma is stated for a general pair of moves so that it applies both to the chain~\eqref{eq:chain} and to its reversal~\eqref{eq:reverse}. For a $\sigma$-field $\mathcal G$ and a $\{0,1\}$-valued $E$ we write $H(E\mid\mathcal G)=\E\,H_2(\Pb(E=1\mid\mathcal G))$; for finitely many discrete variables $H(\cdot)$ and $H(\cdot\mid\cdot)$ are the usual Shannon entropies in nats.
+
+\begin{lemma}\label{lem:closure}
+Let $H_0,H_1\in\cA$. The closure in $\cA$ of the semigroup $\{H_w:w\text{ a word}\}$ is the closed subgroup $\cG$ generated by $H_0$ and $H_1$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal S$ be the closure of the semigroup; it is a closed subsemigroup of the compact group $\cA$. For $g\in\mathcal S$ choose $n_1<n_2<\cdots$ with $n_{i+1}-n_i\to\infty$ and $g^{n_i}$ convergent; then $g^{n_{i+1}-n_i}=g^{n_{i+1}}(g^{n_i})^{-1}\to I$ and $g^{n_{i+1}-n_i-1}\to g^{-1}$, so $g^{-1}\in\mathcal S$. Thus $\mathcal S$ is a closed subgroup containing $H_0,H_1$, and $\mathcal S\subset\cG$ is clear.
+\end{proof}
+
+\begin{lemma}\label{lem:translates}
+For distinct $z,z'\in K$ there is $a\in K$ with $f(z+a)\ne f(z'+a)$.
+\end{lemma}
+
+\begin{proof}
+Write $z=(x,y)$, $z'=(x',y')$. For $r,s\in\Zt$,
+\[
+ F(x+r,y+s)-F(x'+r,y'+s)=(x-x')-\tfrac12(y-y')(y+y'+2s-1).
+\]
+If $y=y'$ this is $x-x'\ne0$. Otherwise it is an affine function of $s$ with nonzero slope, so it vanishes for at most one $s$. Choose $s$ with $u:=F(x,y+s)\ne u':=F(x',y'+s)$. Since $F(x+r,\cdot)=F(x,\cdot)+r$, it remains to find $r$ with $d(u+r)\ne d(u'+r)$. If $d(t)=d(t')$ for $t\ne t'$, then $d(t)$ has two ternary expansions, so the digit sequence of one of $t,t'$ is eventually $0$ and that of the other is eventually $2$; then $t,t'\in\Z$ (a $3$-adic integer whose digits are eventually $2$ is a negative integer). Choose $r\in\Zt$ with $u+r\notin\Z$, which is possible since $\Z$ is countable. Then $d(u+r)\ne d(u'+r)$, and $a=(r,s)$ works.
+\end{proof}
+
+\begin{lemma}\label{lem:recovery}
+Let $0<\epsilon\le\frac14$, let $H_0,H_1,M\in\cA$, and put $\pi(z)=\frac12+\epsilon f(Mz)$. Let $(Z_t,E_t)_{t\in\Z}$ be a strictly stationary process with values in $K\times\{0,1\}$ such that $Z_0$ has law $\mu$ and, for every $t$, almost surely
+\[
+ Z_{t+1}=H_{E_t}Z_t,\qquad \Pb(E_t=1\mid\mathcal Z_t)=\pi(Z_t),\qquad \mathcal Z_t=\sigma(Z_s,\,s\le t;\ E_s,\,s<t).
+\]
+Suppose that the closed subgroup $\cG$ of $\cA$ generated by $H_0,H_1$ contains $M$ and all translations. Then there is a Borel map $\Theta\colon\{0,1\}^{\{1,2,\dots\}}\to K$ such that $Z_0=\Theta(E_{-1},E_{-2},\dots)$ almost surely.
+\end{lemma}
+
+\begin{proof}
+Let $\cP=\sigma(E_t,t\le-1)$ and $h_\pi=\int H_2(\pi)\,d\mu$. Note $\pi\in[\frac14,\frac34]$.
+
+\emph{Step 1: a window bound.} We show that for $N\ge1$ and $m\ge0$,
+\begin{equation}\label{eq:window}
+ H(E_0,\dots,E_{N-1})\le Nh_\pi+2m\log3+\tfrac{16}3N\epsilon^29^{-m}.
+\end{equation}
+Let $R=Z_0\bmod3^m$, which takes at most $9^m$ values. Then $H(E_0^{N-1})\le H(R)+\sum_{j<N}H(E_j\mid R,E_0^{j-1})$. Since $Z_j=H_{E_0\cdots E_{j-1}}Z_0$ and elements of $\cA$ act on residues, $Z_j\bmod3^m$ is a function of $(R,E_0^{j-1})$, and by Lemma~\ref{lem:basic}(ii) applied to $f\circ M$, $\pi(Z_j)$ lies in an interval of length $2\epsilon3^{-m}$ inside $[\frac12-\epsilon,\frac12+\epsilon]$ that is determined by $(R,E_0^{j-1})$. Let $q_j$ be its midpoint, so $|\pi(Z_j)-q_j|\le\epsilon3^{-m}$ and $q_j\in[\frac14,\frac34]$. Let $\ell(b,q)=-b\log q-(1-b)\log(1-q)$. For any $\sigma$-field $\mathcal H$ and $\mathcal H$-measurable $q$, $\E[\ell(E_j,q)\mid\mathcal H]=H_2(\theta)+D(\theta\|q)\ge H_2(\theta)$ with $\theta=\Pb(E_j=1\mid\mathcal H)$, where $D$ is the binary relative entropy; hence $H(E_j\mid R,E_0^{j-1})\le\E\,\ell(E_j,q_j)$. Since $\sigma(Z_0,E_0^{j-1})\subset\mathcal Z_j$ and $Z_j$ is a function of $(Z_0,E_0^{j-1})$, $\Pb(E_j=1\mid Z_0,E_0^{j-1})=\pi(Z_j)$, and conditioning on $(Z_0,E_0^{j-1})$ gives
+\[
+ \E\,\ell(E_j,q_j)=\E\big[H_2(\pi(Z_j))+D(\pi(Z_j)\|q_j)\big]\le h_\pi+\tfrac{16}3\epsilon^29^{-m},
+\]
+using $Z_j\sim\mu$ and $D(\theta\|q)\le(\theta-q)^2/(q(1-q))\le\frac{16}3(\theta-q)^2$ for $q\in[\frac14,\frac34]$ (from $\log t\le t-1$). Summing over $j$ gives~\eqref{eq:window}.
+
+\emph{Step 2: the entropy given the past.} Conditioning reduces entropy and the process is stationary, so for $N\ge1$
+\[
+ H(E_0\mid\cP)\le H(E_0\mid E_{-N+1}^{-1})=H(E_{N-1}\mid E_0^{N-2})\le\frac1N\sum_{j<N}H(E_j\mid E_0^{j-1})=\frac1NH(E_0^{N-1}),
+\]
+where the middle inequality holds because $j\mapsto H(E_j\mid E_0^{j-1})$ is nonincreasing. By~\eqref{eq:window}, letting $N\to\infty$ and then $m\to\infty$, $H(E_0\mid\cP)\le h_\pi$.
+
+\emph{Step 3: $\pi(Z_0)$ is $\cP$-measurable.} Let $X=\pi(Z_0)$ and $V=\E[X\mid\cP]$. Since $\cP\subset\mathcal Z_0$, $\Pb(E_0=1\mid\cP)=V$. On $[\frac14,\frac34]$ we have $-H_2''\ge4$, so by Taylor's formula $H_2(X)\le H_2(V)+H_2'(V)(X-V)-2(X-V)^2$. Taking expectations, $h_\pi=\E H_2(X)\le\E H_2(V)-2\E(X-V)^2=H(E_0\mid\cP)-2\E(X-V)^2\le h_\pi-2\E(X-V)^2$. Hence $X=V$ almost surely, and there is a Borel $\Phi$ with $\pi(Z_0)=\Phi(E_{-1},E_{-2},\dots)$ almost surely.
+
+\emph{Step 4: shifted tests.} Fix a word $w$ of length $k$. By stationarity, $\pi(Z_k)=\Phi(E_{k-1},E_{k-2},\dots)$ almost surely. On the event $\{E_0^{k-1}=w\}$ we have $Z_k=H_wZ_0$ and $\Phi(E_{k-1},\dots)=g_w(E_{-1},E_{-2},\dots)$, where $g_w$ is $\Phi$ evaluated at the sequence obtained by placing the letters of $w$, in reverse order, in front of its argument. Let $D=\{\pi(H_wZ_0)\ne g_w(E_{-1},E_{-2},\dots)\}$, an event in $\mathcal Z_0$. Then $\Pb(D\cap\{E_0^{k-1}=w\})=0$, while $\Pb(E_0^{k-1}=w\mid\mathcal Z_0)\ge(\frac12-\epsilon)^k\ge4^{-k}$ by the hypothesis applied at times $0,\dots,k-1$. Hence $0=\E[\mathbf 1_D\Pb(E_0^{k-1}=w\mid\mathcal Z_0)]\ge4^{-k}\Pb(D)$, so $\pi(H_wZ_0)=g_w(E_{-1},E_{-2},\dots)$ almost surely, for every word $w$.
+
+\emph{Step 5: separation.} Let $z\ne z'$. By Lemma~\ref{lem:translates} there is $a$ with $f(z+a)\ne f(z'+a)$. By hypothesis $M^{-1}T_a\in\cG$, so by Lemma~\ref{lem:closure} there are words $w_n$ with $H_{w_n}\to M^{-1}T_a$ in $\cA$. Then $MH_{w_n}z\to z+a$ and $MH_{w_n}z'\to z'+a$, and by continuity of $f$, $\pi(H_{w_n}z)\ne\pi(H_{w_n}z')$ for large $n$. Hence the map $\Psi\colon K\to[0,1]^{\mathcal W}$, $\Psi(z)=(\pi(H_wz))_{w\in\mathcal W}$, where $\mathcal W$ is the countable set of words, is continuous and injective. As $K$ is compact, $\Psi$ is a homeomorphism onto the compact set $\Psi(K)$. By Step~4, $\Psi(Z_0)=(g_w(E_{-1},E_{-2},\dots))_{w}$ almost surely. Extending $\Psi^{-1}$ from $\Psi(K)$ to a Borel map on $[0,1]^{\mathcal W}$ and composing with $(g_w)_w$ gives $\Theta$.
+\end{proof}
+
+\begin{lemma}\label{lem:group}
+The closed subgroup $\cG$ of $\cA$ generated by $G_0$ and $G_1$ contains $S$ and all translations; it is also the closed subgroup generated by $G_0^{-1}$ and $G_1^{-1}$.
+\end{lemma}
+
+\begin{proof}
+$\cG$ contains $S=G_0$, $A=G_1G_0^{-1}$ and $C=SAS^{-1}$, hence by (G4) the translations $T_{(4,0)}$ and $T_{(0,4)}$, hence $T_a$ for every $a\in4\Z^2$. Since $4$ is a unit, $4\Z^2$ is dense in $K$, and $a\mapsto T_a$ is continuous, so $\cG$ contains all translations. The last statement is clear.
+\end{proof}
+
+\begin{proposition}\label{prop:recovery}
+There are Borel maps $\Theta_+,\Theta_-\colon\{0,1\}^{\{1,2,\dots\}}\to K$ with
+\[
+ Y_0=\Theta_+(B_{-1},B_{-2},\dots)\quad\text{and}\quad Y_0=\Theta_-(B_0,B_1,\dots)\qquad\text{almost surely.}
+\]
+Consequently, for every $t$, $Y_t$ is almost surely a function of $(B_s)_{s\le t-1}$ and also of $(B_s)_{s\ge t}$.
+\end{proposition}
+
+\begin{proof}
+For $\Theta_+$ apply Lemma~\ref{lem:recovery} to $(Z_t,E_t)=(Y_t,B_t)$ with $H_b=G_b$ and $M=S$, using~\eqref{eq:chain} and Lemma~\ref{lem:group}. For $\Theta_-$ apply it to the reversed process $Z_t=Y_{-t}$, $E_t=B_{-t-1}$ with $H_b=G_b^{-1}$ and $M=I$, using~\eqref{eq:reverse} and Lemma~\ref{lem:group}; the past of $E$ before time $0$ is $(E_{-1},E_{-2},\dots)=(B_0,B_1,\dots)$. In both cases each $E_s$ is a function of $(Z_s,Z_{s+1})$ by Lemma~\ref{lem:basic}(iii) (for the inverse maps note that $G_0^{-1}z=G_1^{-1}z=w$ would give $G_0w=G_1w$), so $\mathcal Z_t=\sigma(Z_s,s\le t)$ and the hypothesis of Lemma~\ref{lem:recovery} is~\eqref{eq:chain}, respectively~\eqref{eq:reverse}. The last statement follows by stationarity.
+\end{proof}
+
+\section{\texorpdfstring{Filling gaps; proof of Theorem~\ref{thm:main}}{Filling gaps; proof of Theorem 1.1}}\label{sec:holes}
+
+\begin{lemma}\label{lem:words}
+If $w\ne w'$ are words of the same length $n\ge1$, then $G_w\ne G_{w'}$ as affine maps and $\mu\{z:G_wz=G_{w'}z\}=0$.
+\end{lemma}
+
+\begin{proof}
+The maps $G_0$ and $G_1$ have integer coefficients, linear parts $\big(\begin{smallmatrix}0&-2\\2&0\end{smallmatrix}\big)$ and $\big(\begin{smallmatrix}2&-2\\2&0\end{smallmatrix}\big)$, both $\equiv0\pmod2$, and translation parts $(0,0)$ and $(0,1)$. If $H(z)=Lz+u$ has integer coefficients, then $G_bH(z)=L_bLz+L_bu+v_b$ and $L_bu+v_b\equiv v_b\pmod 2$. Hence the translation part of $G_w$ modulo $2$ identifies the last letter of $w$. If $G_w=G_{w'}$, the last letters agree; cancelling the common invertible last map and repeating shows $w=w'$. If $G_wz=Lz+u$ and $G_{w'}z=L'z+u'$ are distinct, the set where they agree is empty if $L=L'$, and otherwise is contained in $\{(x,y):\alpha x+\beta y=\gamma\}$ for some $(\alpha,\beta)\ne(0,0)$, which is $\mu$-null by Fubini: since $\Zt$ is an integral domain, for fixed $x$ at most one $y$ satisfies the equation if $\beta\ne0$, and for fixed $y$ at most one $x$ does if $\beta=0$.
+\end{proof}
+
+\begin{remark}\label{rem:wordscheck}
+\texttt{code/check\_identities.py} also confirms by exhaustion that the $2^n$ words of each length $n\le14$ give $2^n$ distinct integer affine maps.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Strict stationarity and $\Pb(B_0=1)=\frac12$ were shown in Section~\ref{sec:construction}, and the mixing bound is Corollary~\ref{cor:rho}. It remains to prove bilateral determinism.
+
+By Lemma~\ref{lem:words}, stationarity and countability, the event $\Omega_0$ that $G_wY_a\ne G_{w'}Y_a$ for all $a\in\Z$ and all pairs of distinct words $w,w'$ of equal length has probability one. Fix integers $a<b$. By Proposition~\ref{prop:recovery}, $Y_a=\Theta_+(B_{a-1},B_{a-2},\dots)$ and $Y_b=\Theta_-(B_b,B_{b+1},\dots)$ almost surely. On $\Omega_0$ the word $(B_a,\dots,B_{b-1})$ is the unique word $w$ of length $b-a$ with $G_wY_a=Y_b$, by~\eqref{eq:chain}. Hence, almost surely,
+\[
+ (B_a,\dots,B_{b-1})=\sum_{w\in\{0,1\}^{b-a}}w\;\mathbf 1\big\{G_w\Theta_+(B_{a-1},B_{a-2},\dots)=\Theta_-(B_b,B_{b+1},\dots)\big\},
+\]
+which is measurable with respect to $\sigma(B_t:t<a\text{ or }t\ge b)$. Taking $a=-n+1$ and $b=n$ shows that each event $E=\{B_t=1\}$, $|t|<n$, coincides up to a null set with an event $E_n\in\cF_{-\infty}^{-n}\vee\cF_n^\infty$. Let $E^*=\bigcap_{N}\bigcup_{n\ge N}E_n$, with $E_n$ chosen for every $n>|t|$. For every $N_0$, $E^*=\bigcap_{N\ge N_0}\bigcup_{n\ge N}E_n\in\cF_{-\infty}^{-N_0}\vee\cF_{N_0}^\infty$, so $E^*\in\Tdouble$, and $\Pb(E\triangle E^*)\le\sum_n\Pb(E\triangle E_n)=0$. Thus every $B_t$ is $\Tdouble$-measurable modulo null sets, and $\Tdouble=\cF_{-\infty}^\infty$ modulo null sets.
+\end{proof}
+
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:more}}{Proof of Theorem 1.2}}\label{sec:more}
+
+\emph{(a)} By~\eqref{eq:chain}, $\Pb(B_0=1\mid B_t,t\le-1)=\E[p(Y_0)\mid B_t,t\le-1]=p(Y_0)$, since $Y_0$ is a function of $(B_t)_{t\le-1}$ by Proposition~\ref{prop:recovery}; and $p(Y_0)=\frac12+\epsilon f(SY_0)$ is uniform on $[\frac12-\epsilon,\frac12+\epsilon]$ by Lemma~\ref{lem:basic}(i). In the same way~\eqref{eq:reverse} gives $\Pb(B_{-1}=1\mid B_t,t\ge0)=q(Y_0)=\frac12+\epsilon f(Y_0)$.
+
+\emph{(b)} By Proposition~\ref{prop:recovery}, $Y_1=G_{B_0}Y_0$ is a function of $(B_t)_{t\le0}$ and $Y_n$ is a function of $(B_t)_{t\ge n}$. Hence $\rho(n)\ge\rho(\sigma(Y_1),\sigma(Y_n))=\|K_\epsilon^{\,n-1}\|_0$; here the norm on real and on complex $L^2_0(\mu)$ agree because $K_\epsilon$ is real. With Corollary~\ref{cor:rho} this gives equality. For $n=1$ the norm is $1$. For $n=2$, the function $f$ is centered and $A$-invariant, so $K_\epsilon f(z)=p(z)f(ASz)+(1-p(z))f(Sz)=f(Sz)$ and $\|K_\epsilon f\|=\|f\|$; thus $\rho(2)=1$, and $\rho(3)=\|K_\epsilon^2\|_0\le c$.
+
+For $\beta$: since $(B_t)_{t\le0}$ determines $Y_1$ and $(B_t)_{t\ge n}$ determines $Y_n$, $\beta(n)\ge\beta(\sigma(Y_1),\sigma(Y_n))$, and the latter is the total variation distance between the law of $(Y_1,Y_n)$ and $\mu\otimes\mu$. The law of $(Y_1,Y_n)$ is carried by the union of the graphs of the $2^{n-1}$ maps $G_w$, $|w|=n-1$, and each graph is $\mu\otimes\mu$-null because $\mu$ has no atoms. So the two laws are mutually singular and $\beta(n)=1$.
+
+\emph{(c)} Given $(Y_s)_{s\le0}$, by~\eqref{eq:chain} the probability that the next $m+N$ bits form a prescribed word is a product of $m+N$ factors $\pi_b(\cdot)\ge\frac12-\epsilon$. Since $\sigma(B_t,t\le-1)\subset\sigma(Y_s,s\le0)$, for words $w$ and $v$ of lengths $m$ and $N$,
+\[
+ \Pb\big(B_0^{m-1}=w\mid B_t,t\le-1;\ B_m^{m+N-1}=v\big)=\frac{\Pb(B_0^{m+N-1}=wv\mid B_t,t\le-1)}{\Pb(B_m^{m+N-1}=v\mid B_t,t\le-1)}\ge(\tfrac12-\epsilon)^{m+N}.
+\]
+The reversed statement follows in the same way from~\eqref{eq:reverse}. Taking expectations shows that every cylinder has positive probability.
+
+\emph{(d)} By Step~3 of the proof of Lemma~\ref{lem:recovery} and the chain of inequalities in Step~2 (with $(Z,E)=(Y,B)$), $H(B_0\mid B_t,t\le-1)=h_\pi=\E H_2(p(Y_0))$, which by (a) equals $\frac1{2\epsilon}\int_{1/2-\epsilon}^{1/2+\epsilon}H_2(s)\,ds=h_\epsilon$, and $H(B_0^{N-1})\ge Nh_\epsilon$. Since $H_2(\frac12+x)=\log2-2x^2-\frac43x^4+O(x^6)$, averaging over $x$ uniform on $[-\epsilon,\epsilon]$ gives $h_\epsilon=\log2-\frac23\epsilon^2-\frac4{15}\epsilon^4+O(\epsilon^6)$. For the upper bound take $m=\lceil\frac12\log_3(1+N\epsilon^2)\rceil$ in~\eqref{eq:window}: then $2m\log3\le\log(1+N\epsilon^2)+2\log3$ and $\frac{16}3N\epsilon^29^{-m}\le\frac{16}3$.
+
+\emph{(e)} Let $W_t=(Y_t,U_t)$ be the Markov chain on $K\times[0,1]$ that moves from $(z,u)$ to $(G_{\mathbf 1\{u<p(z)\}}z,U')$ with $U'$ uniform on $[0,1]$ and independent of the past. The law $\mu\otimes\mathrm{Leb}$ is stationary, because $\mathbf 1\{U_t<p(Y_t)\}$ has conditional law $\mathrm{Bernoulli}(p(Y_t))$ given $Y_t$ and $\mu$ is stationary for $K_\epsilon$. Take the two-sided stationary version and put $B_t=\mathbf 1\{U_t<p(Y_t)\}$ and $C_t=\mathbf 1\{U_t<\frac12\}$. Then $(Y_t,B_t)$ satisfies~\eqref{eq:chain}, so $(B_t)$ has the law of $B$. Each $U_t$ is uniform and independent of $(W_s)_{s<t}$, hence of $(U_s)_{s<t}$, so $(U_t)$ and therefore $(C_t)$ are independent sequences. Finally $\Pb(B_0\ne C_0)=\E|p(Y_0)-\frac12|=\epsilon\E|f(SY_0)|=\epsilon/2$. \qed
+
+\begin{remark}\label{rem:entropy}
+The closed form of $h_\epsilon$ and the coefficient $-\frac4{15}$ of $\epsilon^4$ are checked numerically for $\epsilon=0.01,0.05,0.1,0.25$ by \texttt{code/entropy\_rate.py} (output \texttt{data/entropy\_rate.txt}); for example $h_{1/4}=0.65035554$ nats.
+\end{remark}
+
+\section{\texorpdfstring{A six-state example on $SU(2)$}{A six-state example on SU(2)}}\label{sec:su2}
+
+A second construction gives a six-state sequence, with a different recovery mechanism. Identify $SU(2)$ with the unit quaternions, with Haar probability $\lambda$, and let
+\[
+ g_1=\frac{1+2i}{\sqrt5},\qquad g_2=\frac{1+2j}{\sqrt5},\qquad g_3=\frac{1+2k}{\sqrt5}.
+\]
+Let $Y_0$ have law $\lambda$ and let $(I_t)_{t\in\Z}$ be independent and uniform on $\{1,2,3\}$, independent of $Y_0$. Put $Y_{t+1}=Y_tg_{I_t}$ for all $t$ (so $Y_t=Y_0g_{I_{-1}}^{-1}\cdots g_{I_t}^{-1}$ for $t<0$) and observe
+\[
+ X_t=\big(I_t,\ \operatorname{sgn}\operatorname{Re}Y_t\big)\in\{1,2,3\}\times\{\pm1\},
+\]
+with an arbitrary convention on the null event $\operatorname{Re}Y_t=0$.
+
+\begin{proposition}\label{prop:su2}
+$X$ is a nondegenerate strictly stationary six-state sequence, it is bilaterally deterministic, and there is $c'<1$ with $\rho(n)\le c'^{\,n-1}$ for $n\ge1$.
+\end{proposition}
+
+\begin{proof}
+\emph{Stationarity.} Conditionally on $(I_t)_{t\in\Z}$, $Y_1=Y_0g_{I_0}$ has law $\lambda$; hence $Y_1$ is independent of $(I_t)$, and $(Y_1,(I_{t+1})_t)$ has the same law as $(Y_0,(I_t)_t)$. So $(Y_t,I_t)_t$ and $X$ are strictly stationary, and $X$ is nondegenerate because $I_0$ is.
+
+\emph{Mixing.} $(Y_t)$ is a stationary Markov chain with operator $Pg(y)=\frac13\sum_ig(yg_i)$. Let $R_hg(y)=g(yh)$. Then $P^*P=\frac19\sum_{i,j}R_{g_i^{-1}g_j}$, and
+\[
+ u=g_1^{-1}g_2=\frac{1-2i+2j-4k}5,\qquad v=g_1^{-1}g_3=\frac{1-2i+4j+2k}5
+\]
+occur among the $g_i^{-1}g_j$, together with $u^{-1}=g_2^{-1}g_1$ and $v^{-1}=g_3^{-1}g_1$. As complex $2\times2$ matrices, $u$ and $v$ have algebraic entries and trace $\frac25$, which is not an algebraic integer, so they have infinite order; the closure of $\langle u\rangle$ is then the one-parameter circle subgroup through $u$, and likewise for $v$. Their axes $(-2,2,-4)$ and $(-2,4,2)$ are not parallel, so the Lie algebra of the closure of $\langle u,v\rangle$ contains two independent vectors of $\mathfrak{su}(2)\cong(\mathbb R^3,\times)$ and their cross product; hence $\langle u,v\rangle$ is dense in $SU(2)$. By the theorem of Bourgain and Gamburd~\cite[Theorem~1 and its footnote, which identifies Zariski density with topological density in $SU(d)$]{BG12} (for $SU(2)$ and free subgroups, see~\cite{BG08}; $\langle u,v\rangle$ is free because $g_1,g_2,g_3$ are the Lubotzky--Phillips--Sarnak generators for $p=5$~\cite{LPS86}), the operator $f\mapsto\sum_{h\in\{u^{\pm1},v^{\pm1}\}}f(hx)$ has spectrum in $(-\infty,4(1-\gamma)]$ on $L^2_0(\lambda)$ for some $\gamma>0$. The map $J g=g\circ(y\mapsto y^{-1})$ is unitary and satisfies $JR_hJg(x)=g(h^{-1}x)$, so $T=\frac14\sum_{h\in\{u^{\pm1},v^{\pm1}\}}R_h$ also satisfies $\langle Tg,g\rangle\le(1-\gamma)\|g\|^2$ on $L^2_0(\lambda)$. For $g\in L^2_0(\lambda)$, using $\|g-R_hg\|^2=2\|g\|^2-2\operatorname{Re}\langle R_hg,g\rangle$ and keeping four of the nine nonnegative terms,
+\[
+ \|g\|^2-\|Pg\|^2=\frac1{18}\sum_{i,j}\|g-R_{g_i^{-1}g_j}g\|^2\ge\frac1{18}\sum_{h\in\{u^{\pm1},v^{\pm1}\}}\|g-R_hg\|^2=\frac49\big(\|g\|^2-\langle Tg,g\rangle\big)\ge\frac{4\gamma}9\|g\|^2 .
+\]
+So $\|P\|_0\le c':=(1-4\gamma/9)^{1/2}$. Since $I_t$ is a function of $(Y_t,Y_{t+1})$, the past $(X_t)_{t\le0}$ is a function of $(Y_t)_{t\le1}$ and the future $(X_t)_{t\ge n}$ of $(Y_t)_{t\ge n}$, and the argument of Corollary~\ref{cor:rho} gives $\rho(n)\le\|P^{n-1}\|_0\le c'^{\,n-1}$.
+
+\emph{Recovery of a state.} Write $s_t=\operatorname{sgn}\operatorname{Re}Y_t$. Since $\|P^n\|_0\to0$, the chain $(Y_t)$ has trivial future and past tail $\sigma$-fields and is ergodic~\cite[\S2.5, (b) and the result of Vinokurov quoted there]{Bra05}. For unit quaternions $y^{-1}=\bar y$, and $\mathfrak m=\int\operatorname{sgn}(\operatorname{Re}y)\,\bar y\,d\lambda(y)$ is the positive real number $\int|\operatorname{Re}y|\,d\lambda$, since the imaginary parts vanish by the reflection symmetries of $\lambda$. Fix $t$. For $j\ge t$, $Y_t^{-1}Y_j=g_{I_t}\cdots g_{I_{j-1}}$ is known from the labels, and $s_j(Y_t^{-1}Y_j)^{-1}=s_jY_j^{-1}Y_t$. By the ergodic theorem,
+\[
+ \frac1N\sum_{j=t}^{t+N-1}s_j\,(Y_t^{-1}Y_j)^{-1}\longrightarrow\mathfrak m\,Y_t\qquad\text{almost surely},
+\]
+so $Y_t$ is a function of $(X_j)_{j\ge t}$. Averaging over $j\le t-1$ instead, where $Y_t^{-1}Y_j=(g_{I_j}\cdots g_{I_{t-1}})^{-1}$, shows that $Y_t$ is a function of $(X_j)_{j\le t-1}$.
+
+\emph{Distinct words.} Let $Q_a=\sqrt5\,g_a$, so $Q_1=1+2i$, $Q_2=1+2j$, $Q_3=1+2k$. The assignment $i\mapsto\big(\begin{smallmatrix}2&0\\0&3\end{smallmatrix}\big)$, $j\mapsto\big(\begin{smallmatrix}0&1\\4&0\end{smallmatrix}\big)$, $k\mapsto ij$ respects the quaternion relations and defines a ring homomorphism from $\Z\langle 1,i,j,k\rangle$ to $M_2(\mathbb F_5)$. The images of $Q_1,Q_2,Q_3$ are $\big(\begin{smallmatrix}0&0\\0&2\end{smallmatrix}\big)$, $\big(\begin{smallmatrix}1&2\\3&1\end{smallmatrix}\big)$, $\big(\begin{smallmatrix}1&4\\4&1\end{smallmatrix}\big)$, of rank one, with image lines spanned by $(0,1)$, $(1,3)$, $(1,4)$ and kernels spanned by $(1,0)$, $(3,1)$, $(1,1)$; these six points of $\mathbb P^1(\mathbb F_5)$ are distinct. Since no image line is a kernel line, a product of the images of $Q_{a_1},\dots,Q_{a_L}$ has rank one and the kernel of its last factor. If two words of length $L$ have equal products of $g$'s, the integral products $Q_{a_1}\cdots Q_{a_L}$ agree, so their last letters agree; cancelling it in the division ring of quaternions and inducting shows that the words agree.
+
+\emph{Bilateral determinism.} For $a<b$, the observations outside $[a,b-1]$ determine $Y_a$ and $Y_b$, hence $Y_a^{-1}Y_b=g_{I_a}\cdots g_{I_{b-1}}$, hence the labels $I_a,\dots,I_{b-1}$, hence $Y_a,\dots,Y_{b-1}$ and the signs. The $\limsup$ argument in the proof of Theorem~\ref{thm:main} completes the proof.
+\end{proof}
+
+\begin{remark}\label{rem:quat}
+\texttt{code/check\_quaternions.py} (output \texttt{data/check\_quaternions.txt}) checks the reduction modulo $5$, the six lines, the formulas for $u$ and $v$, and, by exhaustion, that the $88{,}572$ words of lengths $1$ to $10$ have distinct integral products, none divisible by $5$. Unlike the construction of Section~\ref{sec:construction}, this example relies on the deep theorem of~\cite{BG12} for its mixing rate, and its constant $c'$ is not explicit.
+\end{remark}
+
+\section*{Open problems}
+
+The following questions are open.
+
+\begin{enumerate}
+\item \emph{Faster mixing on a finite alphabet.} Is there a nondegenerate, strictly stationary, finite-state, bilaterally deterministic sequence with $\rho(n)^{1/n}\to0$, or with $\rho(n)\le r_n$ for an arbitrary prescribed $r_n\to0$? Bradley's real-valued example allows any rate short of $m$-dependence~\cite[\S2.6]{Bra05}. Our proof stops at Corollary~\ref{cor:rho}: by Theorem~\ref{thm:more}(b), $\rho(n)=\|K_\epsilon^{\,n-1}\|_0$ is submultiplicative, so the decay rate is exactly the spectral radius of a Markov operator on $L^2_0(\mu)$, and the only contraction we can prove comes from the fixed proportion $\frac14P^2$ inside $K_\epsilon^2$, which gives a fixed exponential rate. A faster rate would need a different mechanism.
+
+\item \emph{The first lag on two symbols.} Is there a finite-state (for instance binary) strictly stationary bilaterally deterministic sequence with $\rho(1)<1$? In our example $\rho(1)=\rho(2)=1$ (Theorem~\ref{thm:more}(b)). The past through time $0$ and the future from time $1$ both determine $Y_1$ (Proposition~\ref{prop:recovery}), and $\rho(1)<1$ forces $\sigma(B_t,t\le0)\cap\sigma(B_t,t\ge1)$ to be trivial. Thus in a construction with $\rho(1)<1$ no nonconstant hidden variable can be recovered both from the observations up to some time and from those after it. This does not by itself exclude the gap-filling argument of Section~\ref{sec:holes}, which only needs the hidden states at the two ends of long gaps: it would suffice, for instance, that $Y_t$ be a function of $(B_s)_{s\le t-1}$ and also of $(B_s)_{s\ge t+1}$, which forces $\rho(2)=1$ but not $\rho(1)=1$. The six-state example of Section~\ref{sec:su2} also has $\rho(1)=1$, for the same reason.
+
+\item \emph{Bernoulli property.} For $0<\epsilon\le\frac14$, is the process $B$ isomorphic to a Bernoulli shift? It is a Kolmogorov process, since $\rho(3)<1$ makes its past tail trivial~\cite[\S2.5(b)]{Bra05}. Ornstein asked whether every finite-state strongly mixing sequence is isomorphic to a Bernoulli shift, and Bradley records this as open even under $\rho$-mixing~\cite[\S2.7, Question~4]{Bra05}; a negative answer for $B$ would settle that question. The known sufficient conditions do not apply: $\beta(n)=1$ by Theorem~\ref{thm:more}(b), so the weak Bernoulli theorem of Friedman and Ornstein cited in~\cite[\S2.7]{Bra05} is unavailable, and the criterion of Martin~\cite{Mar74} (see also Strittmatter, cited in~\cite[\S2.7]{Bra05}) requires the strong mixing coefficients to decay faster than every exponential. Our proof controls $L^2$ correlations through $\|K_\epsilon^2\|_0$, which says nothing about the $\bar d$-distance between the conditional laws of future blocks given two different pasts (the very weak Bernoulli condition). The coupling of Theorem~\ref{thm:more}(e) is not a factor map.
+
+\item \emph{Rate of recovery of an erased bit.} Let $e_N$ be the smallest error probability of a guess of $B_0$ based on $B_{-N},\dots,B_{-1}$ and $B_1,\dots,B_N$. By Theorem~\ref{thm:main} and martingale convergence $e_N\to0$, and by Theorem~\ref{thm:more}(c) with $m=1$, $e_N\ge(\frac12-\epsilon)^{N+1}$, so $-\log e_N\le(N+1)\log\frac1{1/2-\epsilon}$. Is $\liminf_{N}(-\log e_N)/N>0$? More generally, what is the order of $e_N$? The proof of Lemma~\ref{lem:recovery} gives no rate, because it recovers $Y_0$ through an injective continuous map on a compact space. Since $H(B_0,\dots,B_{N-1}\mid Y_0)=Nh_\epsilon$, Theorem~\ref{thm:more}(d) shows that the mutual information between $Y_0$ and $(B_0,\dots,B_{N-1})$ is at most $\log(1+N\epsilon^2)+2\log3+\frac{16}3$ nats, while by Lemma~\ref{lem:basic}(iii) the bit $B_0$ is already determined by $Y_0$ and $Y_1$ modulo $3$. The question is how quickly these residues become identifiable.
+
+\item \emph{The exact rate for this example.} Determine $r_\epsilon=\lim_n\rho(n)^{1/n}$, which exists and equals the spectral radius of $K_\epsilon$ on $L^2_0(\mu)$ by Theorem~\ref{thm:more}(b). Our bound gives only $r_\epsilon\le c^{1/2}<1-4\cdot10^{-10}$. Is $\sup_{0<\epsilon\le1/4}r_\epsilon\le0.99$? The proof of Proposition~\ref{prop:burger} loses constants through the word lengths $60$ and $118$ and the margin $\frac12-e-20\delta$. The finite-level computations of Remark~\ref{rem:levels} give only lower bounds for $\|P^2\|_0$, and they say nothing directly about $K_\epsilon$ for $\epsilon>0$, because $p$ depends on all digits of the state, so $K_\epsilon$ does not preserve the spaces of functions of $z\bmod3^m$.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs of Remarks~\ref{rem:identities}, \ref{rem:levels}, \ref{rem:wordscheck}, \ref{rem:entropy} and~\ref{rem:quat}, which check the group identities and constants of Section~\ref{sec:gap}, the word maps, the finite-level norms, the entropy rate and the quaternion reductions, are in the directory \texttt{code/} accompanying this paper, and their outputs are in \texttt{data/}. They use only the Python standard library.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorems~\ref{thm:main} and~\ref{thm:more}, Proposition~\ref{prop:su2} and their proofs were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text and the programs of the remarks. No proof assistant was used. The question is due to Burton, Denker and Smorodinsky~\cite{BDS96}, as recorded by Bradley~\cite{Bra05}; the method of Section~\ref{sec:gap} is Burger's~\cite{Bur91}, after Furstenberg, the earlier constructions are Bradley's~\cite{Bra86}, Gurevi\v{c}'s~\cite{Gur73} and Olshen's~\cite{Ols71}, and the spectral gap theorem used in Section~\ref{sec:su2} is due to Bourgain and Gamburd~\cite{BG08,BG12}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{BHV08}
+B.~Bekka, P.~de la Harpe and A.~Valette,
+\emph{Kazhdan's Property (T)},
+New Mathematical Monographs 11, Cambridge University Press, Cambridge, 2008.
+
+\bibitem{BG08}
+J.~Bourgain and A.~Gamburd,
+\emph{On the spectral gap for finitely-generated subgroups of $SU(2)$},
+Invent.\ Math.\ \textbf{171} (2008), 83--121. \url{https://doi.org/10.1007/s00222-007-0072-z}
+
+\bibitem{BG12}
+J.~Bourgain and A.~Gamburd,
+\emph{A spectral gap theorem in $SU(d)$},
+J.\ Eur.\ Math.\ Soc.\ \textbf{14} (2012), 1455--1511. \url{https://doi.org/10.4171/JEMS/337}; arXiv:1108.6264.
+
+\bibitem{Bra86}
+R.~C.~Bradley,
+\emph{A bilaterally deterministic $\rho$-mixing stationary random sequence},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{294} (1986), 233--241. \url{https://doi.org/10.1090/S0002-9947-1986-0819945-0}
+
+\bibitem{Bra05}
+R.~C.~Bradley,
+\emph{Basic properties of strong mixing conditions. A survey and some open questions},
+Probab.\ Surv.\ \textbf{2} (2005), 107--144. \url{https://doi.org/10.1214/154957805100000104}; arXiv:math/0511078.
+
+\bibitem{Bur91}
+M.~Burger,
+\emph{Kazhdan constants for $SL(3,\mathbb Z)$},
+J.\ Reine Angew.\ Math.\ \textbf{413} (1991), 36--67. \url{https://doi.org/10.1515/crll.1991.413.36}
+
+\bibitem{BDS96}
+R.~M.~Burton, M.~Denker and M.~Smorodinsky,
+\emph{Finite state bilaterally deterministic strongly mixing processes},
+Israel J.\ Math.\ \textbf{95} (1996), 115--133. \url{https://doi.org/10.1007/BF02761036}
+
+\bibitem{Gur73}
+V.~M.~Gurevi\v{c},
+\emph{On one-sided and two-sided regularity of stationary random processes},
+Soviet Math.\ Dokl.\ \textbf{14} (1973), 804--808.
+
+\bibitem{LPS86}
+A.~Lubotzky, R.~Phillips and P.~Sarnak,
+\emph{Hecke operators and distributing points on the sphere. I},
+Comm.\ Pure Appl.\ Math.\ \textbf{39} (1986), S149--S186.
+
+\bibitem{Mar74}
+N.~F.~G.~Martin,
+\emph{The Rosenblatt mixing condition and Bernoulli shifts},
+Ann.\ Probab.\ \textbf{2} (1974), 333--338. \url{https://doi.org/10.1214/aop/1176996715}
+
+\bibitem{Ols71}
+R.~A.~Olshen,
+\emph{The coincidence of measure algebras under an exchangeable probability},
+Z.\ Wahrsch.\ Verw.\ Gebiete \textbf{18} (1971), 153--158.
+
+\bibitem{OW75}
+D.~S.~Ornstein and B.~Weiss,
+\emph{Every transformation is bilaterally deterministic},
+Israel J.\ Math.\ \textbf{21} (1975), 154--158. \url{https://doi.org/10.1007/BF02760793}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,6 @@
+images of Q1,Q2,Q3 mod 5: [((0, 0), (0, 2)), ((1, 2), (3, 1)), ((1, 4), (4, 1))]
+image lines [(0, 1), (1, 3), (1, 4)] kernel lines [(1, 0), (1, 2), (1, 1)]
+the six lines are distinct points of P^1(F_5)  ok
+all 88572 positive words of lengths 1..10 have distinct integral products, none = 0 mod 5  ok
+5u = (1, -2, 2, -4)  5v = (1, -2, 4, 2)  trace(u) = trace(v) = 2/5
+imaginary parts are not parallel (cross product (20, 12, -4))  ok

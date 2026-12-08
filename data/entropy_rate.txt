@@ -1,0 +1,5 @@
+eps=0.01  h=0.6930805112  (quadrature 0.6930805112)  log2-(2/3)eps^2=0.6930805139  (h-approx)/eps^4=-0.26670
+eps=0.05  h=0.6914788424  (quadrature 0.6914788424)  log2-(2/3)eps^2=0.6914805139  (h-approx)/eps^4=-0.26743
+eps=0.10  h=0.6864535373  (quadrature 0.6864535373)  log2-(2/3)eps^2=0.6864805139  (h-approx)/eps^4=-0.26977
+eps=0.25  h=0.6503555364  (quadrature 0.6503555364)  log2-(2/3)eps^2=0.6514805139  (h-approx)/eps^4=-0.28799
+limit of (h-approx)/eps^4 as eps->0 should be -4/15 = -0.26667
