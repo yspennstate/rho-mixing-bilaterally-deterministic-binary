@@ -1,5 +1,7 @@
 # A binary stationary process that is rho-mixing and bilaterally deterministic
 
+Zenodo: [doi:10.5281/zenodo.24987586](https://doi.org/10.5281/zenodo.24987586) (all versions).
+
 Yitzchak Shmalo
 
 For every 0 < epsilon <= 1/4 we construct a strictly stationary sequence of fair random bits that is rho-mixing at an exponential rate not depending on epsilon and is bilaterally deterministic: modulo null sets, every bit is measurable with respect to the double tail sigma-field. This answers affirmatively a question of Burton, Denker and Smorodinsky, recorded as Question 3 in Bradley's 2005 survey of strong mixing conditions. A hidden state moves on the 3-adic plane Z_3^2 by one of two affine isometries, and the observed bit chooses the isometry, with a bias of size at most epsilon that depends continuously on the state. A two-step spectral gap is proved by carrying out Burger's quantitative form of Furstenberg's argument for the relative property (T) of (Z^2 x| SL_2(Z), Z^2) directly for the two affine maps involved. Each half-line of bits determines the adjacent hidden state; the proof uses entropy and strict concavity. Distinct words of the same length act by distinct affine maps, so the two states at the ends of a gap determine the missing bits. The process has full support, and no finite window on one side, even together with the entire other side, determines an erased bit. We also give a six-state example built from a random walk on SU(2), whose spectral gap comes from the theorem of Bourgain and Gamburd.
